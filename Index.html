@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Troškova Uvoza Automobila u Srbiju</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-hover: #1d4ed8;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --border: #cbd5e1;
+            --success: #16a34a;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 550px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 22px;
+            text-align: center;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 15px;
+            background-color: #f8fafc;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 15px;
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 13px;
+            color: #1e40af;
+            line-height: 1.4;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .results {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--border);
+            display: none;
+        }
+
+        .result-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .result-row.total {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--success);
+            border-top: 2px solid var(--border);
+            padding-top: 12px;
+            margin-top: 15px;
+        }
+
+        .disclaimer {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 25px;
+            line-height: 1.5;
+            text-align: justify;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid #94a3b8;
+        }
+
+        /* Rezervisano mesto za Google AdSense reklame */
+        .ad-placeholder {
+            background: #f1f5f9;
+            border: 1px dashed #94a3b8;
+            text-align: center;
+            padding: 12px;
+            margin: 20px 0;
+            color: #64748b;
+            font-size: 11px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Kalkulator Troškova Uvoza</h1>
+    <p class="subtitle">Okvirni proračun carine, poreza i pratećih taksi za uvoz polovnih automobila u Srbiju</p>
+
+    <div class="ad-placeholder">OGLASNI PROSTOR (GOOGLE ADSENSE)</div>
+
+    <div class="form-group">
+        <label for="cena">Cena auta na oglasu / fakturi (€):</label>
+        <input type="number" id="cena" placeholder="Npr. 4500" min="0">
+    </div>
+
+    <div class="form-group">
+        <label for="godiste">Godište automobila:</label>
+        <select id="godiste">
+            <option value="2026">2026.</option>
+            <option value="2025">2025.</option>
+            <option value="2024">2024.</option>
+            <option value="2023">2023.</option>
+            <option value="2022">2022.</option>
+            <option value="2021">2021.</option>
+            <option value="2020">2020.</option>
+            <option value="2019">2019.</option>
+            <option value="2018">2018.</option>
+            <option value="2017">2017.</option>
+            <option value="2016">2016.</option>
+            <option value="2015">2015.</option>
+            <option value="2014" selected>2014.</option>
+            <option value="2013">2013.</option>
+            <option value="2012">2012.</option>
+            <option value="2011">2011.</option>
+            <option value="2010">2010.</option>
+            <option value="2009">2009.</option>
+            <option value="2008">2008.</option>
+            <option value="2007">2007.</option>
+            <option value="2006">2006.</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="kubikaza">Zapremina motora (Kubikaža):</label>
+        <select id="kubikaza">
+            <option value="1200">Do 1300 cm³</option>
+            <option value="1600" selected>1301 cm³ - 2000 cm³</option>
+            <option value="2500">2001 cm³ - 2500 cm³</option>
+            <option value="3000">Preko 2500 cm³</option>
+        </select>
+    </div>
+
+    <div class="form-group checkbox-group">
+        <input type="checkbox" id="eur1" checked>
+        <label for="eur1">Auto poseduje EUR1 obrazac / Izjavu na fakturi (Dokaz da je proizveden u EU - stopa carine je 0%)</label>
+    </div>
+
+    <button onclick="izracunajUvoz()">Izračunaj troškove</button>
+
+    <div class="results" id="rezultati">
+        <div class="result-title">Procenjeni troškovi:</div>
+        
+        <div class="result-row">
+            <span>Carinska stopa:</span>
+            <span id="res-stopa-carine">0%</span>
+        </div>
+        <div class="result-row">
+            <span>Iznos carine:</span>
+            <span id="res-carina">0 €</span>
+        </div>
+        <div class="result-row">
+            <span>Porez na dodatu vrednost (PDV 20%):</span>
+            <span id="res-pdv">0 €</span>
+        </div>
+        <div class="result-row">
+            <span>Ispitivanje vozila (AMSS uverenje):</span>
+            <span id="res-amss">100 €</span>
+        </div>
+        <div class="result-row">
+            <span>Usluga špedicije (prosečna tarifa):</span>
+            <span id="res-spedicija">130 €</span>
+        </div>
+        
+        <div class="result-row total">
+            <span>Ukupno za uvoz (okvirno):</span>
+            <span id="res-ukupno">0 €</span>
+        </div>
+    </div>
+
+    <div class="ad-placeholder">OGLASNI PROSTOR (GOOGLE ADSENSE)</div>
+
+    <div class="disclaimer">
+        <strong>⚠️ Važna napomena:</strong> Ovaj kalkulator je informativnog karaktera i služi isključivo za okvirno planiranje budžeta. Obračun carine i poreza u Republici Srbiji vrši se prema zvaničnom AMSS katalogu vrednosti, koji se može razlikovati od stvarne cene na inostranom oglasu ili računu. Konačne cifre zavise od tačne opreme vozila, pređene kilometraže i procene carinskih organa na graničnom prelazu.
+    </div>
+</div>
+
+<script>
+function izracunajUvoz() {
+    let cena = parseFloat(document.getElementById('cena').value);
+    
+    if (isNaN(cena) || cena <= 0) {
+        alert("Molimo vas unesite ispravnu cenu vozila sa oglasa ili fakture.");
+        return;
+    }
+
+    let godiste = parseInt(document.getElementById('godiste').value);
+    let kubikaza = parseInt(document.getElementById('kubikaza').value);
+    let imaEur1 = document.getElementById('eur1').checked;
+
+    // Trenutna godina za proračun starosti amortizacije
+    let trenutnaGodina = 2026;
+    let starost = trenutnaGodina - godiste;
+
+    // 1. Simulacija AMSS kataloške amortizacije
+    // Starija vozila imaju nižu osnovicu jer im katalog obara vrednost
+    let koeficijentAmortizacije = 1.0;
+    if (starost >= 15) koeficijentAmortizacije = 0.38;
+    else if (starost >= 10) koeficijentAmortizacije = 0.50;
+    else if (starost >= 7) koeficijentAmortizacije = 0.65;
+    else if (starost >= 4) koeficijentAmortizacije = 0.78;
+    else if (starost >= 2) koeficijentAmortizacije = 0.90;
+
+    let procenjenaKataloskaOsnovica = cena * koeficijentAmortizacije;
+
+    // 2. Proračun Carine (0% sa EUR1, inače 12.5%)
+    let stopaCarine = imaEur1 ? 0 : 0.125;
+    let carina = procenjenaKataloskaOsnovica * stopaCarine;
+
+    // Carinski organi dodaju trošak transporta na osnovicu (između 150 i 200 evra)
+    let trosakTransporta = 150;
+
+    // 3. Proračun PDV-a (20% na osnovicu + carinu + transport)
+    let osnovicaZaPdv = procenjenaKataloskaOsnovica + carina + trosakTransporta;
+    let pdv = osnovicaZaPdv * 0.20;
+
+    // 4. Fiksni troškovi uvoza u Srbiji
+    let amssUverenje = 100; // Fiksna taksa za uverenje o ispitivanju vozila
+    let spedicija = 130;    // Prosečna cena špeditera
+
+    // Ako je vozilo veće kubikaže, i prateće takse i špedicija su skuplje
+    if (kubikaza > 2000) {
+        spedicija += 30;
+    }
+    if (kubikaza > 2500) {
+        spedicija += 50;
+    }
+
+    // 5. Sabiranje celokupnog iznosa
+    let ukupno = carina + pdv + amssUverenje + spedicija;
+
+    // Formatiranje i prikaz na stranici
+    document.getElementById('res-stopa-carine').innerText = (stopaCarine * 100).toFixed(1) + "%";
+    document.getElementById('res-carina').innerText = carina.toFixed(0) + " €";
+    document.getElementById('res-pdv').innerText = pdv.toFixed(0) + " €";
+    document.getElementById('res-amss').innerText = amssUverenje + " €";
+    document.getElementById('res-spedicija').innerText = spedicija + " €";
+    document.getElementById('res-ukupno').innerText = ukupno.toFixed(0) + " €";
+
+    // Prikazivanje bloka sa rezultatima
+    document.getElementById('rezultati').style.display = 'block';
+    
+    // Automatski skrol do rezultata na mobilnim uređajima
+    document.getElementById('rezultati').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
